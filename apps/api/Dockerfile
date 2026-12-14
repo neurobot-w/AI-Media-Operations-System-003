@@ -23,6 +23,9 @@ COPY app ./app
 COPY alembic ./alembic
 COPY alembic.ini ./alembic.ini
 
+# Media stages write under /app/.data (relative storage roots); the non-root user needs it.
+RUN mkdir -p /app/.data && chown -R app:app /app/.data
+
 USER app
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]
